@@ -282,6 +282,67 @@ serviceCards.forEach((card, index) => {
 	});
 });
 
+/* --------------- Skills Show More Toggle --------------- */
+
+const skillsWrap = document.querySelector("#skills-wrap");
+const skillsToggle = document.querySelector("#skills-toggle");
+
+if (skillsWrap && skillsToggle) {
+	let skillsAnimating = false;
+
+	skillsToggle.addEventListener("click", () => {
+		if (skillsAnimating) return;
+
+		const isExpanding = !skillsWrap.classList.contains("expanded");
+		const extraSkills = [
+			...skillsWrap.querySelectorAll(".skill:nth-child(n + 9)"),
+		];
+
+		skillsAnimating = true;
+		const currentHeight = skillsWrap.getBoundingClientRect().height;
+		const naturalHeight = () => {
+			skillsWrap.style.height = "auto";
+			const height = skillsWrap.scrollHeight;
+			skillsWrap.style.height = `${currentHeight}px`;
+			return height;
+		};
+
+		if (isExpanding) {
+			skillsWrap.classList.add("expanded");
+			extraSkills.forEach((skill) => skill.classList.add("skill-entering"));
+
+			const targetHeight = naturalHeight();
+			requestAnimationFrame(() => {
+				skillsWrap.style.height = `${targetHeight}px`;
+			});
+		} else {
+			extraSkills.forEach((skill) => skill.classList.add("skill-leaving"));
+
+			window.setTimeout(() => {
+				skillsWrap.classList.remove("expanded");
+				extraSkills.forEach((skill) =>
+					skill.classList.remove("skill-entering", "skill-leaving"),
+				);
+
+				const targetHeight = naturalHeight();
+				requestAnimationFrame(() => {
+					skillsWrap.style.height = `${targetHeight}px`;
+				});
+			}, 260);
+		}
+
+		window.setTimeout(() => {
+			window.requestAnimationFrame(() => {
+				skillsWrap.style.height = "";
+				skillsAnimating = false;
+			});
+		}, 620);
+
+		skillsToggle.textContent = isExpanding ? "Show Less" : "Show All";
+		skillsToggle.setAttribute("aria-expanded", String(isExpanding));
+	});
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 	const backToTopBtn = document.querySelector(".back-to-top");
 

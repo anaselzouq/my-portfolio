@@ -639,6 +639,8 @@ body.open .hamburger .bar:last-child {
 	grid-template-columns: repeat(4, 150px);
 	margin-top: 2rem;
 	justify-content: space-between;
+	overflow: hidden;
+	transition: height 0.58s ease;
 }
 
 .skill {
@@ -647,6 +649,9 @@ body.open .hamburger .bar:last-child {
 	align-items: center;
 	justify-content: center;
 	margin-bottom: 2rem;
+	transition:
+		opacity 0.2s ease,
+		transform 0.3s ease;
 }
 
 .sk-progress {
@@ -717,6 +722,58 @@ body.open .hamburger .bar:last-child {
 	left: 100%;
 	top: 75%;
 	transform: translate(-50%, -50%);
+}
+
+.skills-toggle {
+	margin: 0.25rem auto 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 140px;
+	border: none;
+	cursor: pointer;
+}
+
+.skills-wrap + .skills-toggle {
+	margin-top: 0.25rem;
+}
+
+.skills-wrap .skill:nth-child(n + 9) {
+	display: none;
+}
+
+.skills-wrap.expanded .skill:nth-child(n + 9) {
+	display: flex;
+}
+
+.skills-wrap.expanded .skill.skill-entering {
+	animation: skillReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skills-wrap .skill.skill-leaving {
+	display: flex;
+	opacity: 0;
+	transform: translateY(8px);
+	pointer-events: none;
+}
+
+.skills-wrap.expanded .skill:nth-child(9) {
+	transition-delay: 0s;
+}
+.skills-wrap.expanded .skill:nth-child(10) {
+	transition-delay: 0.04s;
+}
+.skills-wrap.expanded .skill:nth-child(11) {
+	transition-delay: 0.08s;
+}
+.skills-wrap.expanded .skill:nth-child(12) {
+	transition-delay: 0.12s;
+}
+.skills-wrap.expanded .skill:nth-child(13) {
+	transition-delay: 0.16s;
+}
+.skills-wrap.expanded .skill:nth-child(14) {
+	transition-delay: 0.2s;
 }
 
 /* --------------- Sevices Section Styling --------------- */

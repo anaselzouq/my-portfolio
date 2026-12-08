@@ -300,8 +300,9 @@
 										d="M325.17,402.99c-40.53,0-73.5-32.97-73.5-73.5s32.97-73.5,73.5-73.5s73.5,32.97,73.5,73.5   S365.7,402.99,325.17,402.99z M325.17,278.05c-28.37,0-51.45,23.08-51.45,51.45s23.08,51.45,51.45,51.45s51.45-23.08,51.45-51.45   S353.54,278.05,325.17,278.05z"
 									></path>
 								</g>
-								<g class="st2">
+								<g>
 									<path
+										class="st2"
 										d="M356.28,376.31l15.59-15.59l60.68,60.68l-15.59,15.59L356.28,376.31z"
 									></path>
 								</g>
@@ -557,7 +558,7 @@
 								<a href="mailto:anselzour@gmail.com" class="btn">Hire me</a>
 							</div>
 						</div>
-						<div class="skills-wrap">
+						<div class="skills-wrap" id="skills-wrap">
 							<div class="skill">
 								<div class="sk-progress">
 									<svg>
@@ -648,7 +649,7 @@
 								<div class="sk-title">Laravel</div>
 							</div>
 
-								<div class="skill">
+							<div class="skill">
 								<div class="sk-progress">
 									<svg>
 										<circle cx="75" cy="75" r="68" />
@@ -698,8 +699,9 @@
 								<div class="sk-title">Unit Testing</div>
 							</div>
 						</div>
-						<img src="assets/dots.png" class="shape dots" />
-						<img src="assets/square1.png" class="shape square" />
+						<button class="skills-toggle btn secondary-btn" id="skills-toggle" type="button" aria-expanded="false" aria-controls="skills-wrap">
+							Show All
+						</button>
 					</div>
 				</div>
 			</section>
@@ -1087,7 +1089,7 @@
 										target="_blank"
 										style="--i: 0.15s"
 									>
-										<i class="uil uil-link-h"></i>
+										<i class="uil class="uil-link-h"></i>
 									</a>
 								</div>
 							</div>
