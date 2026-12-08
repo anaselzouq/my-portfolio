@@ -51,10 +51,7 @@ window.addEventListener("scroll", stickNavba);
 
 /* --------------- Reveal Animation --------------- */
 
-let sr = ScrollReveal({
-	duration: 2500,
-	distance: "60px",
-});
+let sr = ScrollReveal({ duration: 2500, distance: "60px" });
 
 sr.reveal(".showcase-info", { delay: 600 });
 sr.reveal(".showcase-image", { origin: "top", delay: 700 });
@@ -87,7 +84,7 @@ function skillsCounter() {
 	});
 
 	ProgressBars.forEach(
-		(p) => (p.style.animation = "progress 2s ease-in-out forwards")
+		(p) => (p.style.animation = "progress 2s ease-in-out forwards"),
 	);
 }
 
@@ -110,12 +107,8 @@ function mlCounters() {
 /* --------------- Portfolio Filter Animation --------------- */
 
 let mixer = mixitup(".portfolio-gallery", {
-	selectors: {
-		target: ".prt-card",
-	},
-	animation: {
-		duration: 500,
-	},
+	selectors: { target: ".prt-card" },
+	animation: { duration: 500 },
 });
 
 /* --------------- Modal Pop Up Animation Animation --------------- */
@@ -128,7 +121,7 @@ zoom_icons.forEach((icn, i) =>
 		document.body.classList.add("stopScrolling");
 		currentIndex = i;
 		changeImage(currentIndex);
-	})
+	}),
 );
 
 modal_overlay.addEventListener("click", () => {
@@ -138,7 +131,7 @@ modal_overlay.addEventListener("click", () => {
 
 prev_btn.addEventListener("click", () => {
 	if (currentIndex === 0) {
-		currentIndex = 5;
+		currentIndex = 14;
 	} else {
 		currentIndex--;
 	}
@@ -146,7 +139,7 @@ prev_btn.addEventListener("click", () => {
 });
 
 next_btn.addEventListener("click", () => {
-	if (currentIndex === 5) {
+	if (currentIndex === 14) {
 		currentIndex = 0;
 	} else {
 		currentIndex++;
@@ -166,10 +159,7 @@ const swiper = new Swiper(".swiper", {
 	speed: 500,
 	autoplay: true,
 	// If we need pagination
-	pagination: {
-		el: ".swiper-pagination",
-		clickable: true,
-	},
+	pagination: { el: ".swiper-pagination", clickable: true },
 });
 
 /* --------------- Change Active Link On Scroll --------------- */
@@ -225,110 +215,72 @@ links.forEach((link) =>
 	link.addEventListener("click", () => {
 		document.body.classList.remove("open");
 		document.body.classList.remove("stopScrolling");
-	})
+	}),
 );
 
 /* ----------------------------------------------------------- */
 
-let CustomBrandingbnt1 = document.querySelector(
-	".services-grid .srv-card .one-btn"
-);
-let CustomBrandingbnt2 = document.querySelector(
-	".services-grid .srv-card .tow-btn"
-);
-let CustomBrandingbnt3 = document.querySelector(
-	".services-grid .srv-card .three-btn"
-);
-let CustomBrandingbnt4 = document.querySelector(
-	".services-grid .srv-card .four-btn"
-);
-let CustomBrandingp1 = document.querySelector(
-	".services-grid .srv-card .card-desc .text.one"
-);
-let CustomBrandingp2 = document.querySelector(
-	".services-grid .srv-card .card-desc .tow"
-);
-let CustomBrandingp3 = document.querySelector(
-	".services-grid .srv-card .card-desc .text.three"
-);
-let CustomBrandingp4 = document.querySelector(
-	".services-grid .srv-card .card-desc .text.four"
-);
+let serviceCards = document.querySelectorAll(".services-grid .srv-card");
 
-CustomBrandingbnt1.onclick = function () {
-	CustomBrandingp1.innerHTML =
-		"Designing a professional logo that captures the essence of your brand. Developing a harmonious color palette that grabs attention and enhances memorability.";
-	this.style.display = "none";
-};
+const serviceCardDetails = [
+	{
+		shortText:
+			"Designing a unique logo and color palette that reflects your brand identity.",
+		fullText:
+			"Designing a professional logo that captures the essence of your brand. Developing a harmonious color palette that grabs attention and enhances memorability.",
+	},
+	{
+		shortText:
+			"Building intuitive and user-friendly interfaces to enhance user satisfaction.",
+		fullText:
+			"Building a clear and easy-to-navigate information architecture. Designing visually appealing and effective page layouts. Selecting fonts and colors that enhance readability and focus.",
+	},
+	{
+		shortText:
+			"Ensuring your website looks great on all devices and screen sizes.",
+		fullText:
+			"Ensuring your website displays perfectly on all devices and screen sizes (smartphones, tablets, desktops). Utilizing modern responsive techniques to guarantee a seamless user experience on any screen size.",
+	},
+	{
+		shortText: "Improving page load speed and overall user experience.",
+		fullText:
+			"Improving page load speed for a faster and smoother user experience. Reducing file sizes and optimizing code efficiency. Ensuring your website complies with the latest web standards.",
+	},
+];
 
-CustomBrandingbnt2.onclick = function () {
-	CustomBrandingp2.innerHTML =
-		"Building a clear and easy-to-navigate information architecture. Designing visually appealing and effective page layouts. Selecting fonts and colors that enhance readability and focus.";
-	this.style.display = "none";
-};
+serviceCards.forEach((card, index) => {
+	const button = card.querySelector(".secondary-btn");
+	const paragraph = card.querySelector(".card-desc .text");
+	const details = serviceCardDetails[index];
 
-CustomBrandingbnt3.onclick = function () {
-	CustomBrandingp3.innerHTML =
-		"Ensuring your website displays perfectly on all devices and screen sizes (smartphones, tablets, desktops). Utilizing modern responsive techniques to guarantee a seamless user experience on any screen size.";
-	this.style.display = "none";
-};
+	paragraph.textContent = details.shortText;
+	button.setAttribute("role", "button");
+	button.setAttribute("tabindex", "0");
+	button.dataset.expanded = "false";
 
-CustomBrandingbnt4.onclick = function () {
-	CustomBrandingp4.innerHTML =
-		"Improving page load speed for a faster and smoother user experience. Reducing file sizes and optimizing code efficiency. Ensuring your website complies with the latest web standards.";
-	this.style.display = "none";
-};
+	const toggleCard = () => {
+		const isExpanded = card.classList.toggle("expanded");
 
-// ####################
-function toggleExpand(btn, paragraph, fullText, shortText) {
-	const isExpanded = btn.dataset.expanded === "true";
+		paragraph.classList.add("text-changing");
 
-	if (isExpanded) {
-		paragraph.innerHTML = shortText;
-		btn.innerText = "Explore More";
-		btn.dataset.expanded = "false";
-	} else {
-		paragraph.innerHTML = fullText;
-		btn.innerText = "Show Less";
-		btn.dataset.expanded = "true";
-	}
-}
+		window.setTimeout(() => {
+			paragraph.textContent = isExpanded ? details.fullText : details.shortText;
+			paragraph.classList.remove("text-changing");
+		}, 120);
 
-CustomBrandingbnt1.onclick = function () {
-	toggleExpand(
-		this,
-		CustomBrandingp1,
-		"Designing a professional logo that captures the essence of your brand. Developing a harmonious color palette that grabs attention and enhances memorability.",
-		"Designing a unique logo and color palette that reflects your brand identity."
-	);
-};
+		button.textContent = isExpanded ? "Show Less" : "Explore More";
+		button.dataset.expanded = String(isExpanded);
+		paragraph.setAttribute("aria-expanded", String(isExpanded));
+	};
 
-CustomBrandingbnt2.onclick = function () {
-	toggleExpand(
-		this,
-		CustomBrandingp2,
-		"Building a clear and easy-to-navigate information architecture. Designing visually appealing and effective page layouts. Selecting fonts and colors that enhance readability and focus.",
-		"Building intuitive and user-friendly interfaces to enhance user satisfaction."
-	);
-};
-
-CustomBrandingbnt3.onclick = function () {
-	toggleExpand(
-		this,
-		CustomBrandingp3,
-		"Ensuring your website displays perfectly on all devices and screen sizes (smartphones, tablets, desktops). Utilizing modern responsive techniques to guarantee a seamless user experience on any screen size.",
-		"Ensuring your website looks great on all devices and screen sizes."
-	);
-};
-
-CustomBrandingbnt4.onclick = function () {
-	toggleExpand(
-		this,
-		CustomBrandingp4,
-		"Improving page load speed for a faster and smoother user experience. Reducing file sizes and optimizing code efficiency. Ensuring your website complies with the latest web standards.",
-		"Improving page load speed and overall user experience."
-	);
-};
+	button.addEventListener("click", toggleCard);
+	button.addEventListener("keydown", (event) => {
+		if (event.key === "Enter" || event.key === " ") {
+			event.preventDefault();
+			toggleCard();
+		}
+	});
+});
 
 document.addEventListener("DOMContentLoaded", () => {
 	const backToTopBtn = document.querySelector(".back-to-top");
